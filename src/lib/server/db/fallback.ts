@@ -42,7 +42,8 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Ga-kenkey van gefermenteerde maïs met krokant gebakken vis, versgemalen peper en onze donkere, rokerige shito.',
 		priceCents: 1250,
-		imageUrl: null,
+		imageUrl:
+			'https://images.unsplash.com/photo-1593252719532-53f183016149?auto=format&fit=crop&w=800&q=80',
 		isAvailable: true,
 		isFeatured: true,
 		sortOrder: 1
@@ -72,7 +73,8 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Zachte banku van gefermenteerde maïs en cassave met gegrilde tilapia, hete peper en frisse tomatensaus.',
 		priceCents: 1500,
-		imageUrl: null,
+		imageUrl:
+			'https://images.unsplash.com/photo-1718942899999-b3da4177ee2a?auto=format&fit=crop&w=800&q=80',
 		isAvailable: true,
 		isFeatured: true,
 		sortOrder: 1
@@ -102,7 +104,8 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Rokerige jollofrijst zoals op een Ghanees feest, met langzaam geroosterde kip en gebakken bakbanaan.',
 		priceCents: 1200,
-		imageUrl: null,
+		imageUrl:
+			'https://images.unsplash.com/photo-1569058242252-623df46b5025?auto=format&fit=crop&w=800&q=80',
 		isAvailable: true,
 		isFeatured: true,
 		sortOrder: 3

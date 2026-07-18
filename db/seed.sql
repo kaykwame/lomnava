@@ -68,4 +68,12 @@ values
 	 'Romige drank van gierst en melk, ijskoud geserveerd.',
 	 400, false, false, 2);
 
+-- Curated stock photography (URL-verified) until the owner's photos arrive.
+update products set image_url = 'https://images.unsplash.com/photo-1593252719532-53f183016149?auto=format&fit=crop&w=800&q=80'
+	where slug = 'kenkey-fried-fish-shito';
+update products set image_url = 'https://images.unsplash.com/photo-1718942899999-b3da4177ee2a?auto=format&fit=crop&w=800&q=80'
+	where slug = 'banku-tilapia';
+update products set image_url = 'https://images.unsplash.com/photo-1569058242252-623df46b5025?auto=format&fit=crop&w=800&q=80'
+	where slug = 'jollof-chicken';
+
 commit;

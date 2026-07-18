@@ -1,21 +1,11 @@
 <script lang="ts">
 	import { site } from '$lib/config/site';
 	import { getDict, type Locale } from '$lib/i18n';
+	import HoursList from './HoursList.svelte';
 
 	let { locale }: { locale: Locale } = $props();
 
 	const dict = $derived(getDict(locale));
-
-	const hourLines = $derived(
-		site.opening.map((w) => ({
-			label:
-				w.days.length > 1
-					? `${dict.days[w.days[0]]} – ${dict.days[w.days[w.days.length - 1]]}`
-					: dict.days[w.days[0]],
-			time: `${w.open}–${w.close}`
-		}))
-	);
-	const closedLine = $derived(site.closedDays.map((d) => dict.days[d]).join(', '));
 </script>
 
 <footer class="bg-clay-deep text-white">
@@ -43,12 +33,9 @@
 
 		<div>
 			<h2 class="font-display text-lg">{dict.footer.hours}</h2>
-			<ul class="mt-3 space-y-1 text-white/85">
-				{#each hourLines as line (line.label)}
-					<li>{line.label}: <span class="whitespace-nowrap">{line.time}</span></li>
-				{/each}
-				<li>{closedLine}: {dict.footer.closed.toLowerCase()}</li>
-			</ul>
+			<div class="mt-3 text-white/85">
+				<HoursList {locale} />
+			</div>
 			<ul class="mt-4 space-y-1">
 				<li>
 					<a href="tel:{site.phone.replaceAll(' ', '')}" class="text-white/85 hover:text-white">
