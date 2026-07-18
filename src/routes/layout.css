@@ -1,0 +1,62 @@
+@import '@fontsource/young-serif/index.css';
+@import '@fontsource-variable/hanken-grotesk/index.css';
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	/*
+	 * Committed color strategy: clay-crimson carries the brand (hero, footer,
+	 * CTAs, category headers) on a pure-white base. Warmth lives in the brand
+	 * color, type and imagery — never in a tinted "cream" background.
+	 */
+	--color-bg: oklch(1 0 0);
+	--color-surface: oklch(96.5% 0.008 30);
+	--color-ink: oklch(22% 0.02 30);
+	--color-muted: oklch(44% 0.015 30);
+	--color-clay: oklch(50% 0.17 22);
+	--color-clay-deep: oklch(38% 0.14 25);
+	--color-maize: oklch(83% 0.13 85);
+	--color-leaf: oklch(45% 0.09 150);
+
+	--font-display: 'Young Serif', ui-serif, Georgia, serif;
+	--font-body: 'Hanken Grotesk Variable', 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+	/* semantic z-index scale */
+	--z-sticky: 10;
+	--z-overlay: 20;
+	--z-toast: 30;
+
+	--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+	html {
+		font-family: var(--font-body);
+		color: var(--color-ink);
+		background-color: var(--color-bg);
+		-webkit-text-size-adjust: 100%;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	::selection {
+		background-color: var(--color-maize);
+		color: var(--color-ink);
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-clay);
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+}
