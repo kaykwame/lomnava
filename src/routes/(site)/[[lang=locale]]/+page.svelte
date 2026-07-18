@@ -1,6 +1,8 @@
 <script lang="ts">
 	import DishCard from '$lib/components/menu/DishCard.svelte';
 	import HoursList from '$lib/components/site/HoursList.svelte';
+	import RestaurantJsonLd from '$lib/components/site/RestaurantJsonLd.svelte';
+	import Seo from '$lib/components/site/Seo.svelte';
 	import { site } from '$lib/config/site';
 	import { getDict, localeHref } from '$lib/i18n';
 	import type { PageProps } from './$types';
@@ -14,6 +16,14 @@
 	const heroBase =
 		'https://images.unsplash.com/photo-1783408356251-f4953f943bb2?auto=format&fit=crop&q=80';
 </script>
+
+<Seo
+	locale={data.locale}
+	path="/"
+	title={dict.seo.home.title}
+	description={dict.seo.home.description}
+/>
+<RestaurantJsonLd />
 
 <section class="relative isolate overflow-hidden bg-clay-deep text-white">
 	<img

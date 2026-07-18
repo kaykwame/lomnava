@@ -1,5 +1,6 @@
 <script lang="ts">
 	import HoursList from '$lib/components/site/HoursList.svelte';
+	import Seo from '$lib/components/site/Seo.svelte';
 	import { site } from '$lib/config/site';
 	import { getDict } from '$lib/i18n';
 	import type { PageProps } from './$types';
@@ -15,6 +16,13 @@
 		{ href: `mailto:${site.email}`, label: t.email, detail: site.email }
 	]);
 </script>
+
+<Seo
+	locale={data.locale}
+	path="/contact"
+	title={dict.seo.contact.title}
+	description={dict.seo.contact.description}
+/>
 
 <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
 	<h1 class="text-4xl">{t.title}</h1>
