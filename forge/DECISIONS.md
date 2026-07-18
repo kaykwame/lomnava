@@ -82,3 +82,27 @@ Latest stable versions (checked via npm, 2026-07-18):
 ## Phase 3 — Plan
 
 See `forge/PLAN.md`. Status: **APPROVED 2026-07-18** ("Approve — start building"), including all four deviations (Neon, bilingual columns, is_featured, white bg).
+
+## Phase 4–5 — Build & verify log (2026-07-18)
+
+User chose "Proceed without pauses" after Phase A review.
+
+| Phase               | Commit        | Verified                                                                                                                                           |
+| ------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A — Foundation      | `103a7d0`     | svelte-check 0 errors, lint clean                                                                                                                  |
+| B — Data layer      | `8acf1a1`     | svelte-check 0 errors, lint clean                                                                                                                  |
+| C — Pages           | `dd87530`     | svelte-check 0 errors, lint clean                                                                                                                  |
+| D — SEO & scaffolds | `34befea`     | svelte-check 0 errors, lint clean                                                                                                                  |
+| E — Verify          | (this commit) | 6/6 Playwright smoke tests pass (EN+NL render, sold-out badge live from data layer, lang toggle, sitemap, JSON-LD); Vite production build compiles |
+
+Notes recorded during verification:
+
+- **Windows-only limitation:** `adapter-vercel`'s packaging step needs symlink
+  permission (Windows Developer Mode). Vite build compiles clean; Vercel deploys
+  unaffected. Playwright therefore runs against the dev server locally (documented in
+  `playwright.config.ts` + README).
+- All 5 stock image URLs HEAD-verified (200, image/jpeg) before use.
+- Contrast verified by calculation: ink/white ≈ 12:1, muted/white ≈ 7.8:1, white/clay ≈ 6:1,
+  white/clay-deep ≈ 10:1, ink/maize ≈ 7.1:1 — all AA (most AAA).
+- Git author was auto-configured (`kay.gyampoh@deerns.com`) — user may want to
+  `git config user.email` + amend if that identity is wrong.
