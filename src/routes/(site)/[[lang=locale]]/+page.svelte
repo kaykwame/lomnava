@@ -34,7 +34,7 @@
 		width="1600"
 		height="1067"
 		fetchpriority="high"
-		class="absolute inset-0 -z-10 h-full w-full object-cover"
+		class="absolute inset-0 -z-10 h-full w-full motion-hero-img object-cover"
 	/>
 	<div
 		class="absolute inset-0 -z-10 bg-linear-to-r from-clay-deep via-clay-deep/80 to-clay-deep/25"
@@ -42,18 +42,18 @@
 
 	<div class="mx-auto max-w-5xl px-4 py-28 sm:px-6 sm:py-36">
 		<h1 class="max-w-2xl motion-rise text-4xl sm:text-6xl">{t.heroTitle}</h1>
-		<p class="mt-6 max-w-xl motion-rise text-lg text-white/90 motion-delay-1">{t.heroLead}</p>
-		<div class="mt-9 flex motion-rise flex-wrap gap-3 motion-delay-2">
+		<p class="mt-6 max-w-xl motion-rise text-lg text-white/90" style="--i: 1">{t.heroLead}</p>
+		<div class="mt-9 flex motion-rise flex-wrap gap-3" style="--i: 2">
 			<a
 				href={localeHref(data.locale, '/menu')}
-				class="rounded-full bg-maize px-6 py-3 font-semibold text-ink hover:bg-white"
+				class="rounded-full bg-maize px-6 py-3 font-semibold text-ink hover:bg-white active:scale-98"
 			>
 				{t.seeMenu}
 			</a>
 			<a
 				href={site.mapsUrl}
 				rel="external noopener"
-				class="rounded-full border-2 border-white/80 px-6 py-3 font-semibold text-white hover:bg-white/10"
+				class="rounded-full border-2 border-white/80 px-6 py-3 font-semibold text-white hover:bg-white/10 active:scale-98"
 			>
 				{t.directions}
 			</a>
@@ -74,8 +74,10 @@
 	<p class="mt-2 max-w-prose text-muted">{t.featuredLead}</p>
 
 	<div class="mt-8 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
-		{#each data.featured as product (product.id)}
-			<DishCard {product} locale={data.locale} />
+		{#each data.featured as product, i (product.id)}
+			<div class="motion-rise" style="--i: {i}">
+				<DishCard {product} locale={data.locale} />
+			</div>
 		{/each}
 	</div>
 </section>
@@ -93,7 +95,7 @@
 			<a
 				href={site.mapsUrl}
 				rel="external noopener"
-				class="mt-4 inline-block rounded-full bg-clay px-5 py-2.5 font-semibold text-white hover:bg-clay-deep"
+				class="mt-4 inline-block rounded-full bg-clay px-5 py-2.5 font-semibold text-white hover:bg-clay-deep active:scale-98"
 			>
 				{t.directions}
 			</a>

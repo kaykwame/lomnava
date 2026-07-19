@@ -28,6 +28,7 @@
 	--z-toast: 30;
 
 	--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -61,16 +62,39 @@
 	}
 }
 
-/* Page-load entrance for hero content. Runs unconditionally on mount (never
-   gated on a class toggle), so content is always visible even without it. */
+/* ── Motion ──────────────────────────────────────────────────────────────
+   One page-load choreography (hero + list rhythm), a 150ms feedback layer on
+   everything interactive, and a crossfade between routes. All animations run
+   unconditionally on mount (never gated on a class toggle), and everything
+   collapses to instant under prefers-reduced-motion. */
+
+@layer base {
+	a,
+	button {
+		transition:
+			color 150ms var(--ease-out-quart),
+			background-color 150ms var(--ease-out-quart),
+			border-color 150ms var(--ease-out-quart),
+			opacity 150ms var(--ease-out-quart),
+			box-shadow 150ms var(--ease-out-quart),
+			transform 150ms var(--ease-out-quart);
+	}
+}
+
+/* Entrance: rise + fade, staggered by --i (90ms steps; keep lists ≤ 5 items). */
 @utility motion-rise {
 	animation: rise-fade 0.7s var(--ease-out-quart) both;
+	animation-delay: calc(var(--i, 0) * 90ms);
 }
-@utility motion-delay-1 {
-	animation-delay: 90ms;
+
+/* Small drop for disclosure panels (mobile nav). */
+@utility motion-drop {
+	animation: drop-fade 0.2s var(--ease-out-quart) both;
 }
-@utility motion-delay-2 {
-	animation-delay: 180ms;
+
+/* Hero image settles from a slight zoom as the text rises. */
+@utility motion-hero-img {
+	animation: hero-settle 1.2s var(--ease-out-expo) both;
 }
 
 @keyframes rise-fade {
@@ -84,8 +108,45 @@
 	}
 }
 
+@keyframes drop-fade {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes hero-settle {
+	from {
+		transform: scale(1.05);
+	}
+	to {
+		transform: none;
+	}
+}
+
+/* Route crossfade (View Transitions API, progressive enhancement). */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 200ms;
+	animation-timing-function: var(--ease-out-quart);
+}
+
 @media (prefers-reduced-motion: reduce) {
-	.motion-rise {
-		animation: none;
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+	::view-transition-group(*),
+	::view-transition-image-pair(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
 	}
 }

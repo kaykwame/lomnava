@@ -21,10 +21,10 @@
 	<p class="mt-3 max-w-prose text-muted">{dict.menu.lead}</p>
 
 	<div class="mt-10 space-y-12">
-		{#each data.menu as category (category.id)}
-			{#if category.products.length > 0}
+		{#each data.menu.filter((c) => c.products.length > 0) as category, i (category.id)}
+			<div class="motion-rise" style="--i: {i}">
 				<MenuSection {category} locale={data.locale} />
-			{/if}
+			</div>
 		{/each}
 	</div>
 </div>

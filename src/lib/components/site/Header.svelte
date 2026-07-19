@@ -76,6 +76,8 @@
 					stroke-width="2"
 					stroke-linecap="round"
 					aria-hidden="true"
+					class="transition-transform duration-200 ease-out-quart"
+					class:rotate-90={open}
 				>
 					{#if open}
 						<path d="M6 6l12 12M18 6L6 18" />
@@ -87,7 +89,7 @@
 		</div>
 
 		{#if open}
-			<nav id="mobile-nav" aria-label="Main" class="md:hidden">
+			<nav id="mobile-nav" aria-label="Main" class="motion-drop md:hidden">
 				<ul class="flex flex-col gap-1 border-t border-ink/10 py-3">
 					{#each links as link (link.href)}
 						<li>

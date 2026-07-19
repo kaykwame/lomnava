@@ -37,7 +37,7 @@
 						<a
 							href={channel.href}
 							rel={channel.href.startsWith('https') ? 'external noopener' : undefined}
-							class="flex flex-wrap items-baseline gap-x-3 rounded-xl bg-surface px-5 py-4 font-semibold hover:bg-clay hover:text-white"
+							class="flex flex-wrap items-baseline gap-x-3 rounded-xl bg-surface px-5 py-4 font-semibold hover:bg-clay hover:text-white active:scale-98"
 						>
 							{channel.label}
 							{#if channel.detail}
@@ -59,7 +59,7 @@
 			<a
 				href={site.mapsUrl}
 				rel="external noopener"
-				class="mt-4 inline-block rounded-full bg-clay px-5 py-2.5 font-semibold text-white hover:bg-clay-deep"
+				class="mt-4 inline-block rounded-full bg-clay px-5 py-2.5 font-semibold text-white hover:bg-clay-deep active:scale-98"
 			>
 				{dict.footer.directions}
 			</a>

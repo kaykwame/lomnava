@@ -9,16 +9,18 @@
 	const description = $derived(locale === 'nl' ? product.descriptionNl : product.descriptionEn);
 </script>
 
-<article class="overflow-hidden rounded-2xl bg-surface">
+<article class="group overflow-hidden rounded-2xl bg-surface">
 	{#if product.imageUrl}
-		<div class="relative aspect-[4/3]">
+		<div class="relative aspect-4/3 overflow-hidden">
 			<img
 				src={product.imageUrl}
 				alt={product.name}
 				width="800"
 				height="600"
 				loading="lazy"
-				class="h-full w-full object-cover {product.isAvailable ? '' : 'opacity-60 grayscale'}"
+				class="h-full w-full object-cover transition-transform duration-300 ease-out-quart group-hover:scale-105 {product.isAvailable
+					? ''
+					: 'opacity-60 grayscale'}"
 			/>
 			{#if !product.isAvailable}
 				<span class="absolute top-3 right-3"><SoldOutBadge {locale} /></span>
