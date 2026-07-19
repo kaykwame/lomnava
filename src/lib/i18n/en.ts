@@ -2,6 +2,8 @@ export const en = {
 	langName: 'English',
 	otherLangName: 'Nederlands',
 	skipToContent: 'Skip to content',
+	openMenu: 'Open menu',
+	closeMenu: 'Close menu',
 	nav: {
 		home: 'Home',
 		menu: 'Menu',

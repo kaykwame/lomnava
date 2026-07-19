@@ -4,6 +4,8 @@ export const nl: Dict = {
 	langName: 'Nederlands',
 	otherLangName: 'English',
 	skipToContent: 'Naar de inhoud',
+	openMenu: 'Menu openen',
+	closeMenu: 'Menu sluiten',
 	nav: {
 		home: 'Home',
 		menu: 'Menukaart',

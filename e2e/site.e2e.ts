@@ -35,6 +35,23 @@ test('language toggle keeps the current page', async ({ page }) => {
 	await expect(page.getByText('Uitverkocht')).toBeVisible();
 });
 
+test('mobile header shows a burger that opens the nav', async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 700 });
+	await page.goto('/');
+	// stable locator: the accessible name flips between Open menu/Close menu
+	const burger = page.locator('button[aria-controls="mobile-nav"]');
+	await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
+	// retry the click: it can land before hydration attaches the handler
+	await expect(async () => {
+		await burger.click();
+		await expect(burger).toHaveAttribute('aria-expanded', 'true', { timeout: 500 });
+	}).toPass();
+	await page.getByRole('link', { name: 'About' }).click();
+	await expect(page).toHaveURL('/about');
+	// panel closes after navigation
+	await expect(burger).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('sitemap lists both locales with hreflang alternates', async ({ request }) => {
 	const res = await request.get('/sitemap.xml');
 	expect(res.status()).toBe(200);
