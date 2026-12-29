@@ -8,7 +8,7 @@ export type Day = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 export interface OpeningWindow {
 	/** Contiguous run of days sharing the same hours. */
 	days: Day[];
-	/** 24h "HH:MM" */
+	/** 24h "HH:MM", Amsterdam time. A close at or before open means after midnight. */
 	open: string;
 	close: string;
 }
@@ -35,7 +35,23 @@ export const site = {
 	opening: [
 		{ days: ['tue', 'wed', 'thu', 'fri', 'sat', 'sun'], open: '11:00', close: '20:00' }
 	] as OpeningWindow[],
-	closedDays: ['mon'] as Day[]
+	closedDays: ['mon'] as Day[],
+	/**
+	 * One-off closures as "YYYY-MM-DD" (holidays, time off). The site says "Open"
+	 * from the hours above, so a day the kitchen stays shut has to be listed here.
+	 */
+	closedDates: [] as string[]
 } as const;
 
 export type Site = typeof site;
+
+/** The address in two parts, for the street sign and the number next to the door. */
+export const [streetName, houseNumber] = site.address.street.split(/ (?=\d)/);
+
+/** Ways to reach the kitchen, ready for an href. */
+export const links = {
+	call: `tel:${site.phone.replaceAll(' ', '')}`,
+	whatsapp: `https://wa.me/${site.whatsapp}`,
+	email: `mailto:${site.email}`,
+	directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${site.address.street}, ${site.address.city}`)}`
+} as const;

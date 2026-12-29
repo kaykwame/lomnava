@@ -25,7 +25,7 @@ The kenkey house of Amsterdam — Ga-style kenkey and Ghanaian street classics m
 - Primary CTA: **See the menu**. Secondary: **Get directions** (with WhatsApp as the human fallback).
 - The line a visitor remembers after 10 seconds: "Proper kenkey in Amsterdam-Zuidoost."
 - Belief ladder: (1) this is real Ghanaian cooking, made properly → (2) it's close to me and open now → (3) I already know what I'll order.
-- Proof on hand: none yet — real food photography and testimonials TODO; stock imagery stands in.
+- Proof on hand: none yet — photos of the kitchen's own food and testimonials are TODO. Until then, openly licensed photos of the same dishes stand in, with credits.
 
 ## Brand Personality
 
@@ -38,11 +38,11 @@ Template restaurant themes (hero-slider + "Our Story" + Google-map-footer samene
 ## Design Principles
 
 1. The food is the hero — photography and the menu outrank everything else on every page.
-2. Market-stall warmth, franchise-free: committed clay red, chunky type, honest copy.
+2. Market-stall warmth, franchise-free: every page painted like a kiosk, sign lettering, honest copy (see DESIGN.md).
 3. Phone-first: thumb-reachable actions, glanceable hours/address, fast on cheap connections.
 4. The menu tells the truth — sold out means sold out, straight from the database.
 5. Accessible always: WCAG AA contrast, semantic HTML, visible focus, reduced-motion alternatives, bilingual EN/NL.
 
 ## Accessibility & Inclusion
 
-WCAG AA. Verified contrast on every text/background pair. `prefers-reduced-motion` alternatives for all motion. Bilingual EN/NL with correct `lang` attributes and hreflang alternates. Semantic landmarks and skip link.
+WCAG AA. Verified contrast on every text/background pair, and an automated check (axe) of every page in the test suite. `prefers-reduced-motion` alternatives for all motion. Bilingual EN/NL with correct `lang` attributes and hreflang alternates. Semantic landmarks and skip link.

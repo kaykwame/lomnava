@@ -1,8 +1,8 @@
 -- seed.sql — realistic sample menu with placeholder prices.
 -- Safe to re-run: wipes and re-inserts both tables.
 --
--- image_url is left null here; the owner's real photography (or curated stock)
--- can be attached per product later without touching code.
+-- Photos live in static/dishes/ as <slug>.webp (see DESIGN.md, "Imagery"). image_url
+-- also takes a full https:// address, so a dish can point at a photo elsewhere.
 
 begin;
 
@@ -68,12 +68,6 @@ values
 	 'Romige drank van gierst en melk, ijskoud geserveerd.',
 	 400, false, false, 2);
 
--- Curated stock photography (URL-verified) until the owner's photos arrive.
-update products set image_url = 'https://images.unsplash.com/photo-1593252719532-53f183016149?auto=format&fit=crop&w=800&q=80'
-	where slug = 'kenkey-fried-fish-shito';
-update products set image_url = 'https://images.unsplash.com/photo-1718942899999-b3da4177ee2a?auto=format&fit=crop&w=800&q=80'
-	where slug = 'banku-tilapia';
-update products set image_url = 'https://images.unsplash.com/photo-1569058242252-623df46b5025?auto=format&fit=crop&w=800&q=80'
-	where slug = 'jollof-chicken';
+update products set image_url = '/dishes/' || slug || '.webp';
 
 commit;

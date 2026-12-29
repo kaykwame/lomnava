@@ -13,7 +13,7 @@
 	{href}
 	lang={other}
 	hreflang={other}
-	class="rounded-full border border-ink/20 px-3 py-1 text-sm font-medium text-muted hover:border-clay hover:text-clay"
+	class="btn min-h-11 btn-quiet px-4 py-1.5 text-[0.9375rem] whitespace-nowrap"
 >
 	{dict.otherLangName}
 </a>

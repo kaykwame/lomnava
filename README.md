@@ -28,22 +28,38 @@ in one file: `src/lib/config/site.ts` — placeholders in it are TODO-flagged.
 npm run check     # svelte-kit sync + svelte-check
 npm run lint      # prettier + eslint
 npm run format
-npm run test:e2e  # Playwright smoke tests against the dev server
+npm run test:e2e  # Playwright: unit and browser tests against the production build
 npm run build     # production build (see Windows note)
 ```
 
 > **Windows note:** `npm run build` packages for Vercel and needs symlink permission,
 > which Windows grants only with Developer Mode enabled (Settings → System → For
-> developers). Builds on Vercel itself are unaffected.
+> developers). Builds on Vercel itself are unaffected. The tests use the dev server on Windows
+> for the same reason.
+
+The tests start their own servers, on ports of their own, and never touch the real
+database. They cover every page in both languages: what it shows, whether it fits screens
+from 320 to 1920 pixels wide, accessibility (axe), and whether everything loads from the site
+itself.
 
 ## Deploy (Vercel)
 
 Import the repo in Vercel; the adapter is already configured. Set `DATABASE_URL` in
-Project → Settings → Environment Variables. Before launch: replace the TODO facts in
-`src/lib/config/site.ts` and the domain in `static/robots.txt`.
+Project → Settings → Environment Variables.
+
+Before launch:
+
+- Replace the TODO facts in `src/lib/config/site.ts`: domain, postal code, phone, WhatsApp,
+  email and opening hours. The site tells visitors whether the kitchen is open, so list
+  holidays under `closedDates`.
+- Replace the photos with the kitchen's own ([DESIGN.md](DESIGN.md) explains how). Until then the
+  credits on the about page have to stay.
+- Let someone who speaks them check "How to say it" and the new Dutch and English texts
+  (`src/lib/i18n/`).
 
 ## Docs
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — boundaries, data model, v2 extension steps
 - [DESIGN.md](DESIGN.md) / [PRODUCT.md](PRODUCT.md) — visual system and brand context
 - [forge/PLAN.md](forge/PLAN.md) / [forge/DECISIONS.md](forge/DECISIONS.md) — build plan and decision log
+- [forge/REDESIGN.md](forge/REDESIGN.md) — the December 2026 redesign: what changed, why, and what is left

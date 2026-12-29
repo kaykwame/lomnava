@@ -42,8 +42,7 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Ga-kenkey van gefermenteerde maïs met krokant gebakken vis, versgemalen peper en onze donkere, rokerige shito.',
 		priceCents: 1250,
-		imageUrl:
-			'https://images.unsplash.com/photo-1593252719532-53f183016149?auto=format&fit=crop&w=800&q=80',
+		imageUrl: '/dishes/kenkey-fried-fish-shito.webp',
 		isAvailable: true,
 		isFeatured: true,
 		sortOrder: 1
@@ -58,7 +57,7 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Hele tilapia van de houtskoolgrill naast zachte kenkey, met pepersaus en een salade van ui en tomaat.',
 		priceCents: 1550,
-		imageUrl: null,
+		imageUrl: '/dishes/kenkey-grilled-tilapia.webp',
 		isAvailable: true,
 		isFeatured: false,
 		sortOrder: 2
@@ -73,8 +72,7 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Zachte banku van gefermenteerde maïs en cassave met gegrilde tilapia, hete peper en frisse tomatensaus.',
 		priceCents: 1500,
-		imageUrl:
-			'https://images.unsplash.com/photo-1718942899999-b3da4177ee2a?auto=format&fit=crop&w=800&q=80',
+		imageUrl: '/dishes/banku-tilapia.webp',
 		isAvailable: true,
 		isFeatured: true,
 		sortOrder: 1
@@ -89,7 +87,7 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Rijst en bonen, langzaam gegaard met gierstbladeren, geserveerd met gari, spaghetti, gekookt ei en shito.',
 		priceCents: 1100,
-		imageUrl: null,
+		imageUrl: '/dishes/waakye.webp',
 		isAvailable: true,
 		isFeatured: false,
 		sortOrder: 2
@@ -104,8 +102,7 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Rokerige jollofrijst zoals op een Ghanees feest, met langzaam geroosterde kip en gebakken bakbanaan.',
 		priceCents: 1200,
-		imageUrl:
-			'https://images.unsplash.com/photo-1569058242252-623df46b5025?auto=format&fit=crop&w=800&q=80',
+		imageUrl: '/dishes/jollof-chicken.webp',
 		isAvailable: true,
 		isFeatured: true,
 		sortOrder: 3
@@ -120,7 +117,7 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Stoofpot van zwarte-ogenbonen in palmolie met gebakken rijpe bakbanaan — stevig, zoet en rokerig.',
 		priceCents: 1050,
-		imageUrl: null,
+		imageUrl: '/dishes/red-red.webp',
 		isAvailable: true,
 		isFeatured: false,
 		sortOrder: 4
@@ -135,7 +132,7 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Blokjes rijpe bakbanaan met gember, chili en kruidnagel, gefrituurd tot ze karamelliseren.',
 		priceCents: 550,
-		imageUrl: null,
+		imageUrl: '/dishes/kelewele.webp',
 		isAvailable: true,
 		isFeatured: false,
 		sortOrder: 1
@@ -149,7 +146,7 @@ export const fallbackProducts: Product[] = [
 		descriptionNl:
 			'Een potje van onze huisgemaakte shito — langzaam gebakken pepersaus met gedroogde vis en garnalen.',
 		priceCents: 150,
-		imageUrl: null,
+		imageUrl: '/dishes/extra-shito.webp',
 		isAvailable: true,
 		isFeatured: false,
 		sortOrder: 2
@@ -162,7 +159,7 @@ export const fallbackProducts: Product[] = [
 		descriptionEn: 'Chilled hibiscus drink brewed with ginger and pineapple peel.',
 		descriptionNl: 'Gekoelde hibiscusdrank, gebrouwen met gember en ananasschil.',
 		priceCents: 350,
-		imageUrl: null,
+		imageUrl: '/dishes/sobolo.webp',
 		isAvailable: true,
 		isFeatured: false,
 		sortOrder: 1
@@ -175,7 +172,7 @@ export const fallbackProducts: Product[] = [
 		descriptionEn: 'Creamy millet-and-milk drink, served ice cold.',
 		descriptionNl: 'Romige drank van gierst en melk, ijskoud geserveerd.',
 		priceCents: 400,
-		imageUrl: null,
+		imageUrl: '/dishes/brukina.webp',
 		isAvailable: false,
 		isFeatured: false,
 		sortOrder: 2

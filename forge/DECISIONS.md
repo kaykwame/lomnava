@@ -106,3 +106,23 @@ Notes recorded during verification:
   white/clay-deep ≈ 10:1, ink/maize ≈ 7.1:1 — all AA (most AAA).
 - Git author was auto-configured (`kay.gyampoh@deerns.com`) — user may want to
   `git config user.email` + amend if that identity is wrong.
+
+## Redesign (2026-12-25 to 2026-12-29)
+
+Asked for: a full analysis, improvements, and an entirely new, modern look. What changed and the
+measurements are in [REDESIGN.md](REDESIGN.md). The choices behind it:
+
+| Decision                                                            | Why                                                                                                                                                   |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Painted pages and round plates replace clay red on white            | The old look was the restaurant template PRODUCT.md warns about: a photo with text over it, then cards. The anti-references in PRODUCT.md still hold. |
+| Tac One replaces Young Serif                                        | Market signs aren't set in a serif. Tac One comes from West African festival lettering and stays readable when it fills a screen.                     |
+| Photos from Wikimedia Commons, on our own server                    | The stock photos showed other dishes. Commons has the right ones, in return for credits, and visitors no longer contact another company's server.     |
+| WebP in two sizes, no AVIF                                          | AVIF is smaller but leaves out older phones, or doubles the number of files the owner has to make per dish.                                           |
+| A database error hides the menu instead of showing the built-in one | The built-in menu could offer a dish that is sold out. "The menu tells the truth" comes first.                                                        |
+| No caching of the menu page                                         | Same reason: sold out has to be true on the next request.                                                                                             |
+| Tests use the production build                                      | The Content-Security-Policy blocked a font there that worked fine on the dev server.                                                                  |
+| CSS stays a separate file                                           | Putting it in the page was tried and measured: the first paint went from 0.6 to 0.8 seconds.                                                          |
+| No steam over the pot                                               | Tried. It muddied the flat colour and the title.                                                                                                      |
+| `@tailwindcss/forms` and `@tailwindcss/typography` removed          | Nothing used them: every page is pixel for pixel the same without. Typography was also behind two of the security warnings.                           |
+| No major upgrades (SvelteKit 3, TypeScript 7)                       | A change of their own, better not mixed with a redesign. SvelteKit 3 comes first when the admin console is built.                                     |
+| Migration numbers: `0003` for admin login, `0004` for ordering      | `0002` is now the dish photos. The docs also disagreed about these numbers.                                                                           |

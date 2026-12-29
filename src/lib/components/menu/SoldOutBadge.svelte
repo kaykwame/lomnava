@@ -6,8 +6,9 @@
 	const dict = $derived(getDict(locale));
 </script>
 
+<!-- A stamp across the empty plate, so it has its own white ground on every paint. -->
 <span
-	class="inline-flex items-center rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-white"
+	class="-rotate-12 rounded-sm bg-white px-2 py-1.5 sign text-[1.05rem] whitespace-nowrap text-pepper-deep ring-2 ring-pepper-deep md:text-2xl"
 >
 	{dict.soldOut}
 </span>
