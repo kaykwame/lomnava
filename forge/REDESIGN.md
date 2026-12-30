@@ -15,7 +15,7 @@ design system itself is described in [DESIGN.md](../DESIGN.md).
   kenkey, and keeps menu, directions and WhatsApp within reach of a thumb.
 - **Sturdier.** The site stays up when the database is down, sends security headers, and loads
   nothing from other companies.
-- **As fast or faster**, with three times as many photos, and 63 automated tests instead of 7.
+- **As fast or faster**, with three times as many photos, and 67 automated tests instead of 7.
 
 The scope is still version 1: a site that shows, no ordering.
 
@@ -39,7 +39,7 @@ The scope is still version 1: a site that shows, no ordering.
 ## What is new for visitors
 
 - **Open or closed, right now:** "Open until 20:00" or "Closed, opens tomorrow at 11:00". Always in
-  Amsterdam time, with room for holidays.
+  Amsterdam time. The opening hours name a closing day from a week ahead: "Friday 1 January: Closed".
 - **First time? Use your hands:** how to eat kenkey in four steps.
 - **From corn to kenkey:** how it is made, on the about page.
 - **How to say it:** six dish names, so nobody has to be shy at the counter.
@@ -67,8 +67,7 @@ The menu page is heavier because it had no photos before and has nine now. They 
 
 ## How it was checked
 
-- All 63 tests pass in Chromium. The browser tests also passed in WebKit (Safari's engine) and
-  Firefox, apart from the two that need a broken database.
+- All 67 tests pass in Chromium, WebKit (Safari's engine) and Firefox.
 - Every page was looked at in both languages, from 320 to 1920 pixels wide.
 - Also tried: no JavaScript, slow fonts, reduced motion, Windows' high-contrast mode, clicking
   through pages faster than they change, and a database that can't be reached.
@@ -82,8 +81,8 @@ The menu page is heavier because it had no photos before and has nine now. They 
 For the owner. The site is already live, so visitors see the placeholders until these are done:
 
 - [ ] Postal code, phone, WhatsApp, email and opening hours in `src/lib/config/site.ts`
-- [ ] Holidays under `closedDates` in the same file, or the site says "Open" on a day it isn't. So far
-      only 1 January 2027 is in
+- [ ] Holidays under `closedDates` in the same file, at least a week ahead, or the site says "Open" on
+      a day it isn't. So far only 1 January 2027 is in
 - [ ] A domain of its own, if there will be one. Until then `url` in the same file is
       `https://lomnava.vercel.app`
 - [ ] The kitchen's own photos ([how](../DESIGN.md#plates-and-photos))
@@ -107,7 +106,7 @@ No new Svelte components: the existing ones got options, such as `layout="row"` 
 
 | File                                                                 | What for                                          |
 | -------------------------------------------------------------------- | ------------------------------------------------- |
-| `src/lib/hours.ts`                                                   | Is the kitchen open, and until or from when       |
+| `src/lib/hours.ts`                                                   | Open or closed, and closing days to announce      |
 | `src/lib/sign.ts`                                                    | Letter widths, so titles fill their column        |
 | `src/lib/config/paint.ts`                                            | Which page and category gets which colour         |
 | `src/lib/config/photos.ts`                                           | Photo credits                                     |

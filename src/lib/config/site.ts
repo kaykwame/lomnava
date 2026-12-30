@@ -42,6 +42,7 @@ export const site = {
 	/**
 	 * One-off closures as "YYYY-MM-DD" (holidays, time off). The site says "Open"
 	 * from the hours above, so a day the kitchen stays shut has to be listed here.
+	 * The opening hours announce it from a week ahead.
 	 */
 	closedDates: ['2027-01-01'] as string[]
 } as const;

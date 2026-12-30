@@ -14,6 +14,17 @@ export interface OpenStatus {
 	closedToday: boolean;
 }
 
+/** A closing day, or several in a row. */
+export interface Closure {
+	/** First and last day (UTC midnight, for formatting). The same for a single day. */
+	from: Date;
+	to: Date;
+	/** Weekday of the first day. */
+	weekday: Day;
+	/** Today is one of these days. */
+	today: boolean;
+}
+
 interface Schedule {
 	opening: readonly OpeningWindow[];
 	closedDates: readonly string[];
@@ -25,6 +36,9 @@ const dayInMinutes = 24 * 60;
 
 /** How far ahead to look for the next opening. Longer than any holiday closure. */
 const lookAheadDays = 60;
+
+/** How many days beforehand a closing day is announced. */
+const noticeDays = 7;
 
 /** The kitchen runs on Amsterdam time, whatever the server or the phone is set to. */
 const amsterdam = new Intl.DateTimeFormat('en-GB', {
@@ -46,18 +60,29 @@ function isoDate(date: Date): string {
 	return date.toISOString().slice(0, 10);
 }
 
+/** The kitchen's calendar day, as UTC midnight, and the minutes since it began. */
+function kitchenTime(now: Date) {
+	const clock = Object.fromEntries(amsterdam.formatToParts(now).map((p) => [p.type, p.value]));
+	return {
+		midnight: Date.UTC(+clock.year, +clock.month - 1, +clock.day),
+		minutesNow: +clock.hour * 60 + +clock.minute
+	};
+}
+
+function addDays(midnight: number, days: number): Date {
+	return new Date(midnight + days * dayInMinutes * 60_000);
+}
+
 /** Is the kitchen open at this moment, and until or from when? */
 export function openStatus(now: Date, { opening, closedDates }: Schedule = site): OpenStatus {
-	const clock = Object.fromEntries(amsterdam.formatToParts(now).map((p) => [p.type, p.value]));
-	const midnight = Date.UTC(+clock.year, +clock.month - 1, +clock.day);
-	const minutesNow = +clock.hour * 60 + +clock.minute;
+	const { midnight, minutesNow } = kitchenTime(now);
 	const today = week[new Date(midnight).getUTCDay()];
 	const closedToday = closedDates.includes(isoDate(new Date(midnight)));
 	const base = { today, closedToday };
 
 	// Start at yesterday: a window that closes after midnight can still be running.
 	for (let inDays = -1; inDays <= lookAheadDays; inDays++) {
-		const date = new Date(midnight + inDays * dayInMinutes * 60_000);
+		const date = addDays(midnight, inDays);
 		if (closedDates.includes(isoDate(date))) continue;
 
 		const windows = opening
@@ -76,4 +101,33 @@ export function openStatus(now: Date, { opening, closedDates }: Schedule = site)
 	}
 
 	return { ...base, open: false, at: null, inDays: 0, date: new Date(midnight) };
+}
+
+/**
+ * The closing days to announce: from a week ahead until they are over, soonest first.
+ * Days in a row become one closure, with its real first and last day.
+ */
+export function announcedClosures(
+	now: Date,
+	closedDates: readonly string[] = site.closedDates
+): Closure[] {
+	const { midnight } = kitchenTime(now);
+	const isClosed = (inDays: number) => closedDates.includes(isoDate(addDays(midnight, inDays)));
+	const closures: Closure[] = [];
+
+	for (let inDays = 0; inDays <= noticeDays; inDays++) {
+		if (!isClosed(inDays)) continue;
+
+		let first = inDays;
+		let last = inDays;
+		while (isClosed(first - 1)) first--;
+		while (isClosed(last + 1)) last++;
+
+		const from = addDays(midnight, first);
+		const weekday = week[from.getUTCDay()];
+		closures.push({ from, to: addDays(midnight, last), weekday, today: inDays === 0 });
+		inDays = last;
+	}
+
+	return closures;
 }

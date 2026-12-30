@@ -101,7 +101,7 @@ Alt text says what is on the plate, in both languages. A dish's photo uses the d
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | `site/Header`           | Logo, navigation, language. On phones a full-screen menu.                                      |
 | `site/Footer`           | Address, hours, contact, the name across the full width, and the phone's action bar.           |
-| `site/HoursList`        | `view="week"` lists the hours, `view="status"` is the one line: "Open until 20:00".            |
+| `site/HoursList`        | `view="week"`: the hours, with closing days a week ahead. `view="status"`: "Open until 20:00". |
 | `site/LangToggle`       | The same page in the other language.                                                           |
 | `site/Seo`              | Title, description, canonical, language alternates, link preview.                              |
 | `site/RestaurantJsonLd` | Structured data. Pass `menu` to describe every dish.                                           |

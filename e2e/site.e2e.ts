@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { localeHref } from '../src/lib/i18n';
+import { site } from '../src/lib/config/site';
+import { getDict, intlTag, localeHref } from '../src/lib/i18n';
 import { fallbackProducts } from '../src/lib/server/db/fallback';
 import { brokenDbUrl } from '../playwright.config';
 
@@ -103,6 +104,26 @@ test('menu structured data lists every dish, sold-out ones included', async ({ p
 	expect(dishes).toHaveLength(fallbackProducts.length);
 	expect(dishes.find((dish) => dish.name === 'Brukina')?.offers.availability).toContain('SoldOut');
 });
+
+for (const locale of ['en', 'nl'] as const) {
+	test(`the opening hours name a closing day (${locale})`, async ({ page }) => {
+		const [date] = site.closedDates;
+		test.skip(!date, 'site.ts lists no closing days');
+		const dict = getDict(locale);
+		const name = new Intl.DateTimeFormat(intlTag(locale), {
+			timeZone: 'UTC',
+			day: 'numeric',
+			month: 'long'
+		}).format(new Date(date));
+
+		// Only the browser believes it is that day, like a page left open overnight.
+		await page.clock.install({ time: `${date}T11:00Z` });
+		await page.goto(localeHref(locale, '/contact'));
+		const line = page.getByRole('main').getByRole('listitem').filter({ hasText: name });
+		await expect(line).toContainText(`(${dict.status.today})`);
+		await expect(line).toContainText(dict.footer.closed);
+	});
+}
 
 test('html lang follows the language toggle, which changes page without a reload', async ({
 	page

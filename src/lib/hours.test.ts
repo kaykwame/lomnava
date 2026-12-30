@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openStatus } from './hours';
+import { announcedClosures, openStatus } from './hours';
 import type { OpeningWindow } from './config/site';
 
 const tueToSun: OpeningWindow[] = [
@@ -72,4 +72,33 @@ test('one-off closures win over the weekly hours', () => {
 
 test('says nothing about the next opening when none is planned', () => {
 	expect(at('2026-01-06T12:00Z', [])).toMatchObject({ open: false, at: null });
+});
+
+test('announces a closing day from a week ahead until it is over', () => {
+	const announced = (iso: string) => announcedClosures(new Date(iso), ['2026-01-06']);
+	const day = new Date('2026-01-06');
+
+	expect(announced('2025-12-29T12:00Z')).toEqual([]);
+	expect(announced('2025-12-30T12:00Z')).toEqual([
+		{ from: day, to: day, weekday: 'tue', today: false }
+	]);
+	// It begins and ends at midnight in Amsterdam, not in UTC.
+	expect(announced('2026-01-05T22:59Z')).toMatchObject([{ today: false }]);
+	expect(announced('2026-01-05T23:00Z')).toMatchObject([{ today: true }]);
+	expect(announced('2026-01-06T22:59Z')).toMatchObject([{ today: true }]);
+	expect(announced('2026-01-06T23:00Z')).toEqual([]);
+});
+
+test('announces closing days in a row as one', () => {
+	// In any order, and across the night the clocks go forward.
+	const closed = ['2026-03-30', '2026-04-05', '2026-03-28', '2026-03-29'];
+	const announced = (iso: string) => announcedClosures(new Date(iso), closed);
+	const days = { from: new Date('2026-03-28'), to: new Date('2026-03-30'), weekday: 'sat' };
+
+	// Only the first day is within a week, but the last one is what people want to know.
+	expect(announced('2026-03-21T12:00Z')).toEqual([{ ...days, today: false }]);
+	expect(announced('2026-03-30T12:00Z')).toMatchObject([
+		{ ...days, today: true },
+		{ from: new Date('2026-04-05'), weekday: 'sun', today: false }
+	]);
 });
