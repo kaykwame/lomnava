@@ -49,9 +49,11 @@ Project → Settings → Environment Variables.
 
 Before launch:
 
-- Replace the TODO facts in `src/lib/config/site.ts`: domain, postal code, phone, WhatsApp,
-  email and opening hours. The site tells visitors whether the kitchen is open, so list
-  holidays under `closedDates`.
+- Replace the TODO facts in `src/lib/config/site.ts`: postal code, phone, WhatsApp, email and
+  opening hours. The site tells visitors whether the kitchen is open, so list holidays under
+  `closedDates`.
+- With a domain of its own, change `url` in the same file. Link previews, the sitemap and what
+  Google reads follow it. Until then it is `https://lomnava.vercel.app`.
 - Replace the photos with the kitchen's own ([DESIGN.md](DESIGN.md) explains how). Until then the
   credits on the about page have to stay.
 - Let someone who speaks them check "How to say it" and the new Dutch and English texts

@@ -15,8 +15,11 @@ export interface OpeningWindow {
 
 export const site = {
 	name: 'Lomnava Kenkey House',
-	/** TODO: replace with the real production domain before launch. */
-	url: 'https://lomnava.example',
+	/**
+	 * Where the site is live, without a slash at the end. Link previews need it to exist.
+	 * TODO: the eatery's own domain, once it has one.
+	 */
+	url: 'https://lomnava.vercel.app',
 	address: {
 		street: 'Hogevecht 1',
 		/** TODO: verify full postal code (1102 ··) */

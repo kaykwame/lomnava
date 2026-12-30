@@ -1,6 +1,6 @@
 # Redesign, December 2026
 
-What changed between 25 and 29 December 2026, why, how it was checked, and what is still open. The
+What changed between 25 and 30 December 2026, why, how it was checked, and what is still open. The
 design system itself is described in [DESIGN.md](../DESIGN.md).
 
 ![The four pages before and after the redesign](redesign-before-after.webp)
@@ -31,6 +31,7 @@ The scope is still version 1: a site that shows, no ordering.
 | English prices changed from €12.50 to € 12,50 after loading in Safari                                         | The same on server and browser                                               |
 | No page of its own for a wrong address, and the Svelte logo as the site's icon                                | "This plate is empty", in both languages, and an icon of its own             |
 | "Get directions" opened a search result                                                                       | Opens directions                                                             |
+| Google was pointed to `lomnava.example`, an address that doesn't exist                                        | To the live site, `lomnava.vercel.app`                                       |
 | No region was set, so Vercel would make every page in Washington, D.C.                                        | Frankfurt, next to the visitors and the database                             |
 | Tests ran against whatever was open on port 5173, even another project                                        | Tests start their own servers and use the production build that visitors get |
 | 24 known vulnerabilities in dependencies, 2 of them critical                                                  | 4, none critical (see "Still open")                                          |
@@ -71,16 +72,19 @@ The menu page is heavier because it had no photos before and has nine now. They 
 - Every page was looked at in both languages, from 320 to 1920 pixels wide.
 - Also tried: no JavaScript, slow fonts, reduced motion, Windows' high-contrast mode, clicking
   through pages faster than they change, and a database that can't be reached.
+- The live site, all eight pages in Chromium and WebKit: no errors, no broken images, and nothing
+  from other companies.
 
-**Not checked:** real phones, a screen reader, a deployment on Vercel, and the SQL, because there is
-no database yet.
+**Not checked:** real phones, a screen reader, and the SQL, because there is no database yet.
 
 ## Still open
 
-For the owner, before launch:
+For the owner. The site is already live, so visitors see the placeholders until these are done:
 
-- [ ] Domain, postal code, phone, WhatsApp, email and opening hours in `src/lib/config/site.ts`
+- [ ] Postal code, phone, WhatsApp, email and opening hours in `src/lib/config/site.ts`
 - [ ] Holidays under `closedDates` in the same file, or the site says "Open" on a day it isn't
+- [ ] A domain of its own, if there will be one. Until then `url` in the same file is
+      `https://lomnava.vercel.app`
 - [ ] The kitchen's own photos ([how](../DESIGN.md#plates-and-photos))
 - [ ] The pronunciations in "How to say it". Waakye was looked up; the rest needs a native speaker's
       ear, the Dutch spellings most of all
