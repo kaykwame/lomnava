@@ -82,7 +82,8 @@ The menu page is heavier because it had no photos before and has nine now. They 
 For the owner. The site is already live, so visitors see the placeholders until these are done:
 
 - [ ] Postal code, phone, WhatsApp, email and opening hours in `src/lib/config/site.ts`
-- [ ] Holidays under `closedDates` in the same file, or the site says "Open" on a day it isn't
+- [ ] Holidays under `closedDates` in the same file, or the site says "Open" on a day it isn't. So far
+      only 1 January 2027 is in
 - [ ] A domain of its own, if there will be one. Until then `url` in the same file is
       `https://lomnava.vercel.app`
 - [ ] The kitchen's own photos ([how](../DESIGN.md#plates-and-photos))
